@@ -8,7 +8,7 @@ echo ======================================================================
 echo.
 echo Pastikan Anda sudah membuat Space baru di:
 echo https://huggingface.co/new-space
-echo (Pilih Space SDK: Docker / Blank)
+echo (Pilih Space SDK: Gradio / Blank)
 echo.
 echo Masukkan Git Clone URL Space Anda:
 echo Contoh: https://huggingface.co/spaces/username-anda/statistika-pro-api
