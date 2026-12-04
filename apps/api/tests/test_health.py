@@ -108,3 +108,20 @@ class TestNotFound:
         """Endpoint yang tidak terdaftar harus mengembalikan 404."""
         response = client.get("/api/endpoint-tidak-ada-ini")
         assert response.status_code == 404
+
+
+class TestCorsOrigins:
+    """Tes untuk memastikan origin Vercel dan Netlify diizinkan oleh CORS."""
+
+    @pytest.mark.parametrize(
+        "origin",
+        [
+            "https://statistika-pro.vercel.app",
+            "https://statistika-pro-preview.vercel.app",
+            "https://statistika-pro.netlify.app",
+        ],
+    )
+    def test_allowed_cloud_origins(self, origin: str):
+        response = client.get("/api/health", headers={"Origin": origin})
+        assert response.status_code == 200
+        assert response.headers.get("access-control-allow-origin") == origin
