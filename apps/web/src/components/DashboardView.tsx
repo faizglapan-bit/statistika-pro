@@ -1,6 +1,6 @@
 import { useLanguage } from '@/contexts/LanguageContext'
-import { BackendStatus } from '@/types'
-import { MenuId } from '@/types'
+import { getApiBaseUrl } from '@/services/apiConfig'
+import { BackendStatus, MenuId } from '@/types'
 import {
   LayoutDashboard,
   Table2,
@@ -38,6 +38,9 @@ const FEATURES_COMING = [
 
 export function DashboardView({ backendStatus, onNavigate, onCheckHealth }: DashboardViewProps) {
   const { language } = useLanguage()
+  const apiBaseUrl = getApiBaseUrl()
+  const displayApiUrl = apiBaseUrl || (typeof window !== 'undefined' ? `${window.location.origin}/api` : '/api')
+  const isLocalBackend = !apiBaseUrl || apiBaseUrl.includes('127.0.0.1') || apiBaseUrl.includes('localhost')
 
   const statusColor =
     backendStatus === 'online' ? 'var(--color-status-success)' :
@@ -204,7 +207,7 @@ export function DashboardView({ backendStatus, onNavigate, onCheckHealth }: Dash
                     {language === 'id' ? 'API Backend (FastAPI)' : 'Backend API (FastAPI)'}
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>
-                    http://127.0.0.1:8000
+                    {displayApiUrl}
                   </div>
                 </div>
               </div>
@@ -215,18 +218,28 @@ export function DashboardView({ backendStatus, onNavigate, onCheckHealth }: Dash
 
             {backendStatus === 'offline' && (
               <div style={{ marginBottom: '10px' }}>
-                <p style={{ margin: '0 0 8px', fontSize: '11px', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
-                  {language === 'id'
-                    ? 'Backend tidak terhubung. Jalankan server FastAPI terlebih dahulu.'
-                    : 'Backend not connected. Start the FastAPI server first.'}
-                </p>
-                <code style={{
-                  display: 'block', fontSize: '10px', padding: '6px 8px', borderRadius: '5px',
-                  background: 'var(--color-bg-primary)', color: 'var(--color-text-teal)',
-                  fontFamily: 'var(--font-mono)', border: '1px solid var(--color-border-subtle)',
-                }}>
-                  cd apps/api && uvicorn main:app --reload
-                </code>
+                {isLocalBackend ? (
+                  <>
+                    <p style={{ margin: '0 0 8px', fontSize: '11px', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+                      {language === 'id'
+                        ? 'Backend tidak terhubung. Jalankan server FastAPI terlebih dahulu.'
+                        : 'Backend not connected. Start the FastAPI server first.'}
+                    </p>
+                    <code style={{
+                      display: 'block', fontSize: '10px', padding: '6px 8px', borderRadius: '5px',
+                      background: 'var(--color-bg-primary)', color: 'var(--color-text-teal)',
+                      fontFamily: 'var(--font-mono)', border: '1px solid var(--color-border-subtle)',
+                    }}>
+                      cd apps/api && uvicorn main:app --reload
+                    </code>
+                  </>
+                ) : (
+                  <p style={{ margin: '0 0 8px', fontSize: '11px', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+                    {language === 'id'
+                      ? 'Backend cloud belum merespons. Jika baru aktif dari mode sleep (Hugging Face Spaces), tunggu 15–30 detik lalu klik Periksa Koneksi.'
+                      : 'Cloud backend is not responding yet. If waking up from sleep (Hugging Face Spaces), wait 15–30 seconds and click Check Connection.'}
+                  </p>
+                )}
               </div>
             )}
 

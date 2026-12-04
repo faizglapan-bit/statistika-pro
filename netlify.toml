@@ -13,16 +13,12 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# 1. Reverse Proxy ke Backend (Render.com)
-# Gantilah 'https://statistika-pro-api.onrender.com' di bawah ini dengan URL 
-# Web Service Render Anda yang sebenarnya setelah dibuat di dashboard Render.
-[[redirects]]
-  from = "/api/*"
-  to = "https://statistika-pro-api.onrender.com/api/:splat"
-  status = 200
-  force = false
+# Koneksi ke Backend (Hugging Face Spaces):
+# Atur Environment Variable VITE_API_URL di dashboard Netlify:
+#   Site configuration -> Environment variables -> VITE_API_URL = https://<username>-statistika-pro-api.hf.space
+# Dengan VITE_API_URL, request langsung menuju backend tanpa batas timeout/payload proxy Netlify.
 
-# 2. SPA Fallback: Arahkan semua routing React ke index.html agar tidak 404 saat refresh
+# SPA Fallback: Arahkan semua routing React ke index.html agar tidak 404 saat refresh
 [[redirects]]
   from = "/*"
   to = "/index.html"
