@@ -1,6 +1,6 @@
 # ==============================================================================
 # Render.com Blueprint — Statistika Pro API
-# Mendukung Native Python & Docker runtime secara optimal
+# Mendukung Native Python runtime (Region Singapore, Free Plan)
 # ==============================================================================
 
 services:
@@ -12,12 +12,15 @@ services:
     rootDir: apps/api
     buildCommand: pip install --upgrade pip && pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: APP_ENV
         value: production
+      - key: API_HOST
+        value: 0.0.0.0
       - key: CORS_ORIGINS
-        value: "https://*.netlify.app,http://localhost:5173"
+        value: ""
       - key: UPLOAD_MAX_SIZE_MB
         value: "50"

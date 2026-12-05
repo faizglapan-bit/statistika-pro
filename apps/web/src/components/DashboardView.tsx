@@ -236,8 +236,8 @@ export function DashboardView({ backendStatus, onNavigate, onCheckHealth }: Dash
                 ) : (
                   <p style={{ margin: '0 0 8px', fontSize: '11px', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
                     {language === 'id'
-                      ? 'Backend cloud belum merespons. Jika baru aktif dari mode sleep (Hugging Face Spaces), tunggu 15–30 detik lalu klik Periksa Koneksi.'
-                      : 'Cloud backend is not responding yet. If waking up from sleep (Hugging Face Spaces), wait 15–30 seconds and click Check Connection.'}
+                      ? 'Backend cloud belum merespons. Jika server baru bangun dari mode sleep, tunggu 15–50 detik lalu klik Periksa Koneksi.'
+                      : 'Cloud backend is not responding yet. If waking up from sleep mode, wait 15–50 seconds and click Check Connection.'}
                   </p>
                 )}
               </div>
